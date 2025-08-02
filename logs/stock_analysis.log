@@ -1,0 +1,205 @@
+2025-08-02 09:29:56,304 - INFO - Reading CSV file
+2025-08-02 09:29:56,333 - INFO - Connecting to MySQL database
+2025-08-02 09:29:56,520 - ERROR - Database error during ETL process
+Traceback (most recent call last):
+  File "C:\Users\BELDE GAYATHRI\AppData\Local\Programs\Python\Python313\Lib\site-packages\mysql\connector\connection_cext.py", line 354, in _open_connection
+    self._cmysql.connect(**cnx_kwargs)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+_mysql_connector.MySQLInterfaceError: Unknown database 'stockdb2'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\BELDE GAYATHRI\OneDrive\Desktop\Project1\etl\etl_process.py", line 17, in run_etl
+    conn = mysql.connector.connect(**MYSQL_CONFIG)
+  File "C:\Users\BELDE GAYATHRI\AppData\Local\Programs\Python\Python313\Lib\site-packages\mysql\connector\pooling.py", line 322, in connect
+    return CMySQLConnection(*args, **kwargs)
+  File "C:\Users\BELDE GAYATHRI\AppData\Local\Programs\Python\Python313\Lib\site-packages\mysql\connector\connection_cext.py", line 142, in __init__
+    self.connect(**kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\BELDE GAYATHRI\AppData\Local\Programs\Python\Python313\Lib\site-packages\mysql\connector\abstracts.py", line 1604, in connect
+    self._open_connection()
+    ~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\BELDE GAYATHRI\AppData\Local\Programs\Python\Python313\Lib\site-packages\mysql\connector\connection_cext.py", line 360, in _open_connection
+    raise get_mysql_exception(
+        err.errno, msg=err.msg, sqlstate=err.sqlstate
+    ) from err
+mysql.connector.errors.ProgrammingError: 1049 (42000): Unknown database 'stockdb2'
+2025-08-02 09:29:56,540 - ERROR - Critical failure in main application
+Traceback (most recent call last):
+  File "C:\Users\BELDE GAYATHRI\AppData\Local\Programs\Python\Python313\Lib\site-packages\mysql\connector\connection_cext.py", line 354, in _open_connection
+    self._cmysql.connect(**cnx_kwargs)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+_mysql_connector.MySQLInterfaceError: Unknown database 'stockdb2'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\BELDE GAYATHRI\OneDrive\Desktop\Project1\main.py", line 49, in main
+    run_etl()
+    ~~~~~~~^^
+  File "C:\Users\BELDE GAYATHRI\OneDrive\Desktop\Project1\etl\etl_process.py", line 43, in run_etl
+    raise db_err
+  File "C:\Users\BELDE GAYATHRI\OneDrive\Desktop\Project1\etl\etl_process.py", line 17, in run_etl
+    conn = mysql.connector.connect(**MYSQL_CONFIG)
+  File "C:\Users\BELDE GAYATHRI\AppData\Local\Programs\Python\Python313\Lib\site-packages\mysql\connector\pooling.py", line 322, in connect
+    return CMySQLConnection(*args, **kwargs)
+  File "C:\Users\BELDE GAYATHRI\AppData\Local\Programs\Python\Python313\Lib\site-packages\mysql\connector\connection_cext.py", line 142, in __init__
+    self.connect(**kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\BELDE GAYATHRI\AppData\Local\Programs\Python\Python313\Lib\site-packages\mysql\connector\abstracts.py", line 1604, in connect
+    self._open_connection()
+    ~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\BELDE GAYATHRI\AppData\Local\Programs\Python\Python313\Lib\site-packages\mysql\connector\connection_cext.py", line 360, in _open_connection
+    raise get_mysql_exception(
+        err.errno, msg=err.msg, sqlstate=err.sqlstate
+    ) from err
+mysql.connector.errors.ProgrammingError: 1049 (42000): Unknown database 'stockdb2'
+2025-08-02 09:30:15,279 - INFO - Reading CSV file
+2025-08-02 09:30:15,292 - INFO - Connecting to MySQL database
+2025-08-02 09:30:15,416 - INFO - Dropping existing googl_stock table if it exists
+2025-08-02 09:30:15,436 - INFO - Creating googl_stock table
+2025-08-02 09:30:15,457 - INFO - Inserting data into googl_stock table
+2025-08-02 09:30:17,549 - INFO - ETL process completed and committed successfully
+2025-08-02 09:30:17,550 - INFO - Database connection closed
+2025-08-02 09:30:17,550 - INFO - ETL successfully completed.
+2025-08-02 09:30:20,268 - INFO - Running analysis: 1
+2025-08-02 09:30:20,268 - DEBUG - Executing query:
+SELECT date, close FROM googl_stock ORDER BY close DESC LIMIT 5
+2025-08-02 09:30:20,435 - INFO - Query executed successfully
+2025-08-02 09:30:20,790 - INFO - Data saved to Excel: output/excel/top_closing_prices.xlsx
+2025-08-02 09:30:21,931 - INFO - Chart saved to: output/charts/top_closing_prices.png
+2025-08-02 09:36:58,814 - INFO - Exited by user.
+2025-08-02 09:37:03,354 - INFO - Reading CSV file
+2025-08-02 09:37:03,365 - INFO - Connecting to MySQL database
+2025-08-02 09:37:03,485 - INFO - Dropping existing googl_stock table if it exists
+2025-08-02 09:37:03,504 - INFO - Creating googl_stock table
+2025-08-02 09:37:03,524 - INFO - Inserting data into googl_stock table
+2025-08-02 09:37:05,759 - INFO - ETL process completed and committed successfully
+2025-08-02 09:37:05,760 - INFO - Database connection closed
+2025-08-02 09:37:05,761 - INFO - ETL successfully completed.
+2025-08-02 09:37:07,349 - INFO - Running analysis: 1
+2025-08-02 09:37:07,350 - DEBUG - Executing query:
+SELECT date, close FROM googl_stock ORDER BY close DESC LIMIT 5
+2025-08-02 09:37:07,391 - INFO - Query executed successfully
+2025-08-02 09:37:07,391 - INFO - Saving data to Excel: top_closing_prices.xlsx
+2025-08-02 09:37:07,858 - INFO - Chart saved: top_closing_prices.png
+2025-08-02 09:37:55,124 - INFO - Running analysis: 2
+2025-08-02 09:37:55,125 - DEBUG - Executing query:
+SELECT date, close FROM googl_stock ORDER BY close ASC LIMIT 5
+2025-08-02 09:37:55,158 - INFO - Query executed successfully
+2025-08-02 09:37:55,159 - INFO - Saving data to Excel: lowest_closing_prices.xlsx
+2025-08-02 09:37:55,338 - INFO - Chart saved: lowest_closing_prices.png
+2025-08-02 09:38:04,231 - INFO - Exited by user.
+2025-08-02 12:22:07,650 - INFO - Reading CSV file
+2025-08-02 12:22:07,706 - INFO - Connecting to MySQL database
+2025-08-02 12:22:07,985 - INFO - Dropping existing googl_stock table if it exists
+2025-08-02 12:22:08,031 - INFO - Creating googl_stock table
+2025-08-02 12:22:08,074 - INFO - Inserting data into googl_stock table
+2025-08-02 12:22:10,703 - INFO - ETL process completed and committed successfully
+2025-08-02 12:22:10,705 - INFO - Database connection closed
+2025-08-02 12:22:10,706 - INFO - ETL successfully completed.
+2025-08-02 12:22:17,967 - INFO - Running analysis: 1
+2025-08-02 12:22:17,968 - DEBUG - Executing query:
+SELECT date, close FROM googl_stock ORDER BY close DESC LIMIT 5
+2025-08-02 12:22:18,152 - INFO - Query executed successfully
+2025-08-02 12:22:18,153 - INFO - Saving data to Excel: top_closing_prices.xlsx
+2025-08-02 12:22:19,818 - INFO - Chart saved: top_closing_prices.png
+2025-08-02 12:22:42,281 - INFO - Running analysis: 2
+2025-08-02 12:22:42,282 - DEBUG - Executing query:
+SELECT date, close FROM googl_stock ORDER BY close ASC LIMIT 5
+2025-08-02 12:22:42,317 - INFO - Query executed successfully
+2025-08-02 12:22:42,318 - INFO - Saving data to Excel: lowest_closing_prices.xlsx
+2025-08-02 12:22:42,505 - INFO - Chart saved: lowest_closing_prices.png
+2025-08-02 12:23:09,155 - INFO - Running analysis: 3
+2025-08-02 12:23:09,157 - DEBUG - Executing query:
+SELECT YEAR(date) as year, AVG(volume) as avg_vol FROM googl_stock GROUP BY year
+2025-08-02 12:23:09,210 - INFO - Query executed successfully
+2025-08-02 12:23:09,212 - INFO - Saving data to Excel: avg_volume_by_year.xlsx
+2025-08-02 12:23:09,436 - INFO - Chart saved: avg_volume_by_year.png
+2025-08-02 12:23:35,180 - INFO - Running analysis: 5
+2025-08-02 12:23:35,181 - DEBUG - Executing query:
+
+        SELECT 'Bullish' AS type, COUNT(*) AS days FROM googl_stock WHERE close > open
+        UNION ALL
+        SELECT 'Bearish', COUNT(*) FROM googl_stock WHERE close < open
+    
+2025-08-02 12:23:35,224 - INFO - Query executed successfully
+2025-08-02 12:23:35,225 - INFO - Saving data to Excel: bullish_bearish_days.xlsx
+2025-08-02 12:23:35,426 - INFO - Chart saved: bullish_bearish_days.png
+2025-08-02 12:23:51,530 - INFO - Exited by user.
+2025-08-02 12:32:33,170 - INFO - Reading CSV file
+2025-08-02 12:32:33,187 - INFO - Connecting to MySQL database
+2025-08-02 12:32:33,343 - INFO - Dropping existing googl_stock table if it exists
+2025-08-02 12:32:33,359 - INFO - Creating googl_stock table
+2025-08-02 12:32:33,386 - INFO - Inserting data into googl_stock table
+2025-08-02 12:32:35,452 - INFO - ETL process completed and committed successfully
+2025-08-02 12:32:35,453 - INFO - Database connection closed
+2025-08-02 12:32:35,454 - INFO - ETL successfully completed.
+2025-08-02 12:32:39,661 - INFO - Running analysis: 1
+2025-08-02 12:32:39,662 - DEBUG - Executing query:
+SELECT date, close FROM googl_stock ORDER BY close DESC LIMIT 5
+2025-08-02 12:32:39,701 - INFO - Query executed successfully
+2025-08-02 12:32:39,702 - INFO - Saving data to Excel: top_closing_prices.xlsx
+2025-08-02 12:32:40,255 - INFO - Chart saved: top_closing_prices.png
+2025-08-02 12:33:28,070 - INFO - Running analysis: 2
+2025-08-02 12:33:28,071 - DEBUG - Executing query:
+SELECT date, close FROM googl_stock ORDER BY close ASC LIMIT 5
+2025-08-02 12:33:28,102 - INFO - Query executed successfully
+2025-08-02 12:33:28,103 - INFO - Saving data to Excel: lowest_closing_prices.xlsx
+2025-08-02 12:33:28,338 - INFO - Chart saved: lowest_closing_prices.png
+2025-08-02 12:33:37,747 - INFO - Running analysis: 3
+2025-08-02 12:33:37,748 - DEBUG - Executing query:
+SELECT YEAR(date) as year, AVG(volume) as avg_vol FROM googl_stock GROUP BY year
+2025-08-02 12:33:37,779 - INFO - Query executed successfully
+2025-08-02 12:33:37,779 - INFO - Saving data to Excel: avg_volume_by_year.xlsx
+2025-08-02 12:33:38,046 - INFO - Chart saved: avg_volume_by_year.png
+2025-08-02 12:33:56,413 - INFO - Running analysis: 4
+2025-08-02 12:33:56,413 - DEBUG - Executing query:
+
+        SELECT YEAR(date) as yr, MONTH(date) as mo, AVG(close) as avg_close
+        FROM googl_stock GROUP BY yr, mo
+    
+2025-08-02 12:33:56,447 - INFO - Query executed successfully
+2025-08-02 12:33:56,450 - INFO - Saving data to Excel: monthly_avg_close.xlsx
+2025-08-02 12:33:57,185 - INFO - Chart saved: monthly_avg_close.png
+2025-08-02 12:34:13,922 - INFO - Running analysis: 5
+2025-08-02 12:34:13,923 - DEBUG - Executing query:
+
+        SELECT 'Bullish' AS type, COUNT(*) AS days FROM googl_stock WHERE close > open
+        UNION ALL
+        SELECT 'Bearish', COUNT(*) FROM googl_stock WHERE close < open
+    
+2025-08-02 12:34:13,957 - INFO - Query executed successfully
+2025-08-02 12:34:13,958 - INFO - Saving data to Excel: bullish_bearish_days.xlsx
+2025-08-02 12:34:14,132 - INFO - Chart saved: bullish_bearish_days.png
+2025-08-02 12:34:29,262 - INFO - Running analysis: 6
+2025-08-02 12:34:29,263 - DEBUG - Executing query:
+SELECT date, volume FROM googl_stock ORDER BY volume DESC LIMIT 5
+2025-08-02 12:34:29,291 - INFO - Query executed successfully
+2025-08-02 12:34:29,292 - INFO - Saving data to Excel: highest_volume_days.xlsx
+2025-08-02 12:34:29,571 - INFO - Chart saved: highest_volume_days.png
+2025-08-02 12:34:41,474 - INFO - Running analysis: 7
+2025-08-02 12:34:41,475 - DEBUG - Executing query:
+SELECT date, high - low AS `range` FROM googl_stock
+2025-08-02 12:34:41,515 - INFO - Query executed successfully
+2025-08-02 12:34:41,516 - INFO - Saving data to Excel: daily_price_range.xlsx
+2025-08-02 12:34:42,036 - INFO - Chart saved: daily_price_range.png
+2025-08-02 12:35:05,219 - INFO - Running analysis: 8
+2025-08-02 12:35:05,220 - DEBUG - Executing query:
+SELECT date, close - open AS gain FROM googl_stock
+2025-08-02 12:35:05,265 - INFO - Query executed successfully
+2025-08-02 12:35:05,265 - INFO - Saving data to Excel: daily_gains.xlsx
+2025-08-02 12:35:05,808 - INFO - Chart saved: daily_gains.png
+2025-08-02 12:35:16,110 - INFO - Running analysis: 9
+2025-08-02 12:35:16,111 - DEBUG - Executing query:
+SELECT YEAR(date) as year, MAX(close) as max_close FROM googl_stock GROUP BY year
+2025-08-02 12:35:16,141 - INFO - Query executed successfully
+2025-08-02 12:35:16,142 - INFO - Saving data to Excel: yearwise_max_close.xlsx
+2025-08-02 12:35:16,392 - INFO - Chart saved: yearwise_max_close.png
+2025-08-02 12:35:23,606 - INFO - Running analysis: 10
+2025-08-02 12:35:23,606 - DEBUG - Executing query:
+SELECT COUNT(*) AS total_days FROM googl_stock
+2025-08-02 12:35:23,634 - INFO - Query executed successfully
+2025-08-02 12:35:23,647 - INFO - Total trading days: 4431
+2025-08-02 12:35:31,281 - INFO - Exited by user.

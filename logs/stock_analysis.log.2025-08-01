@@ -1,0 +1,64 @@
+2025-08-01 22:16:13,163 - INFO - Reading CSV file
+2025-08-01 22:16:13,180 - INFO - Connecting to MySQL database
+2025-08-01 22:16:13,307 - INFO - Dropping existing googl_stock table if it exists
+2025-08-01 22:16:13,340 - INFO - Creating googl_stock table
+2025-08-01 22:16:13,368 - INFO - Inserting data into googl_stock table
+2025-08-01 22:16:15,133 - INFO - ETL process completed and committed successfully
+2025-08-01 22:16:15,134 - INFO - Database connection closed
+2025-08-01 22:16:15,135 - INFO - ETL successfully completed.
+2025-08-01 22:16:17,980 - INFO - Running analysis: 1
+2025-08-01 22:16:17,980 - DEBUG - Executing query:
+SELECT date, close FROM googl_stock ORDER BY close DESC LIMIT 5
+2025-08-01 22:16:18,019 - INFO - Query executed successfully
+2025-08-01 22:16:18,223 - INFO - Data saved to Excel: output/excel/top_closing_prices.xlsx
+2025-08-01 22:16:18,481 - INFO - Chart saved to: output/charts/top_closing_prices.png
+2025-08-01 22:16:44,839 - INFO - Running analysis: 2
+2025-08-01 22:16:44,840 - DEBUG - Executing query:
+SELECT date, close FROM googl_stock ORDER BY close ASC LIMIT 5
+2025-08-01 22:16:44,869 - INFO - Query executed successfully
+2025-08-01 22:16:44,879 - INFO - Data saved to Excel: output/excel/lowest_closing_prices.xlsx
+2025-08-01 22:16:45,028 - INFO - Chart saved to: output/charts/lowest_closing_prices.png
+2025-08-01 22:23:12,644 - INFO - Exited by user.
+2025-08-01 22:23:17,816 - INFO - Reading CSV file
+2025-08-01 22:23:17,828 - INFO - Connecting to MySQL database
+2025-08-01 22:23:17,951 - INFO - Dropping existing googl_stock table if it exists
+2025-08-01 22:23:17,973 - INFO - Creating googl_stock table
+2025-08-01 22:23:17,992 - INFO - Inserting data into googl_stock table
+2025-08-01 22:23:20,231 - INFO - ETL process completed and committed successfully
+2025-08-01 22:23:20,233 - INFO - Database connection closed
+2025-08-01 22:23:20,234 - INFO - ETL successfully completed.
+2025-08-01 22:23:22,690 - INFO - Running analysis: 1
+2025-08-01 22:23:22,690 - DEBUG - Executing query:
+SELECT date, close FROM googl_stock ORDER BY close DESC LIMIT 5
+2025-08-01 22:23:22,720 - INFO - Query executed successfully
+2025-08-01 22:23:22,921 - INFO - Data saved to Excel: output/excel/top_closing_prices.xlsx
+2025-08-01 22:23:23,166 - INFO - Chart saved to: output/charts/top_closing_prices.png
+2025-08-01 22:23:58,243 - INFO - Exited by user.
+2025-08-01 22:39:05,478 - INFO - Reading CSV file
+2025-08-01 22:39:05,490 - INFO - Connecting to MySQL database
+2025-08-01 22:39:05,631 - INFO - Dropping existing googl_stock table if it exists
+2025-08-01 22:39:05,651 - INFO - Creating googl_stock table
+2025-08-01 22:39:05,672 - INFO - Inserting data into googl_stock table
+2025-08-01 22:39:07,399 - INFO - ETL process completed and committed successfully
+2025-08-01 22:39:07,399 - INFO - Database connection closed
+2025-08-01 22:39:07,400 - INFO - ETL successfully completed.
+2025-08-01 22:39:10,054 - INFO - Running analysis: 5
+2025-08-01 22:39:10,054 - DEBUG - Executing query:
+
+        SELECT 'Bullish' AS type, COUNT(*) AS days FROM googl_stock WHERE close > open
+        UNION ALL
+        SELECT 'Bearish', COUNT(*) FROM googl_stock WHERE close < open
+    
+2025-08-01 22:39:10,088 - INFO - Query executed successfully
+2025-08-01 22:39:10,336 - INFO - Data saved to Excel: output/excel/bullish_bearish_days.xlsx
+2025-08-01 22:39:10,511 - INFO - Chart saved to: output/charts/bullish_bearish_days.png
+2025-08-01 22:39:18,913 - INFO - Exited by user.
+2025-08-01 23:28:11,343 - INFO - Reading CSV file
+2025-08-01 23:28:11,378 - INFO - Connecting to MySQL database
+2025-08-01 23:28:11,538 - INFO - Dropping existing googl_stock table if it exists
+2025-08-01 23:28:11,557 - INFO - Creating googl_stock table
+2025-08-01 23:28:11,598 - INFO - Inserting data into googl_stock table
+2025-08-01 23:28:12,984 - INFO - ETL process completed and committed successfully
+2025-08-01 23:28:12,985 - INFO - Database connection closed
+2025-08-01 23:28:12,985 - INFO - ETL successfully completed.
+2025-08-01 23:28:28,597 - INFO - Exited by user.
